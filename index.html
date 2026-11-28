@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovelNest | Book Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">🏠NovelNest</div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+        <a href="#books" class="nav-link">▤ Browse Books</a>
+        <a href="#manage" class="nav-link">＋ Add New Book</a>
+
+        <div class="sidebar-bottom">
+            <div class="side-note">
+                <span>✧</span>
+                <h3>A home for every reader.</h3>
+                <p>Discover, borrow, and manage your favorite books with ease.</p>
+            </div>
+
+            <p class="copyright">© 2026 NovelNest Library</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+            <div>
+                <p class="welcome">YOUR PERSONAL READING SPACE</p>
+                <h1>Library Dashboard</h1>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">L</div>
+                <div>
+                    <strong>Library Admin</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="dashboard" class="hero">
+            <div class="hero-content">
+                <span class="hero-tag">✦ DISCOVER SOMETHING NEW</span>
+
+                <h2>Every Book Holds<br>A New Adventure.</h2>
+
+                <p>
+                    Explore your collection, discover new reads
+                    and manage your personal library.
+                </p>
+
+                <a href="#books" class="hero-btn">Explore Books →</a>
+            </div>
+
+            <div class="hero-art">📚</div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">▤</div>
+                <p>Total Books</p>
+                <h2 id="totalBooks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon mint">✓</div>
+                <p>Available Books</p>
+                <h2 id="availableBooks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon coral">↗</div>
+                <p>Borrowed Books</p>
+                <h2 id="borrowedBooks">0</h2>
+            </div>
+
+        </section>
+
+        <!-- Book Collection -->
+        <section id="books" class="library-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="welcome">YOUR COLLECTION</p>
+                    <h2>Explore Books</h2>
+                </div>
+
+                <button class="add-btn" onclick="showBookForm()">
+                    + Add Book
+                </button>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="filters">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="⌕ Search by title or author..."
+                >
+
+                <select id="categoryFilter">
+                    <option value="All">All Categories</option>
+                    <option value="Fiction">Fiction</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Education">Education</option>
+                    <option value="Business">Business</option>
+                    <option value="Science">Science</option>
+                </select>
+
+                <select id="statusFilter">
+                    <option value="All">All Status</option>
+                    <option value="Available">Available</option>
+                    <option value="Borrowed">Borrowed</option>
+                </select>
+
+            </div>
+
+            <!-- Book Cards -->
+            <div id="bookGrid" class="book-grid"></div>
+
+        </section>
+
+        <!-- Add/Edit Book Form -->
+        <section id="manage" class="manage-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="welcome">LIBRARY MANAGEMENT</p>
+                    <h2 id="formTitle">Add a New Book</h2>
+                </div>
+            </div>
+
+            <form id="bookForm">
+
+                <input type="hidden" id="bookId">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Book Title</label>
+                        <input
+                            type="text"
+                            id="title"
+                            placeholder="Enter book title"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label>Author Name</label>
+                        <input
+                            type="text"
+                            id="author"
+                            placeholder="Enter author name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+                            <option>Fiction</option>
+                            <option>Technology</option>
+                            <option>Education</option>
+                            <option>Business</option>
+                            <option>Science</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Book Status</label>
+                        <select id="status">
+                            <option>Available</option>
+                            <option>Borrowed</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit" class="add-btn" id="submitBtn">
+                        Save Book
+                    </button>
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        onclick="resetForm()"
+                    >
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer>
+            Made with ♥ for book lovers · NovelNest Library
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
